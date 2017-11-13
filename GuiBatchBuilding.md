@@ -1,0 +1,58 @@
+# Overview
+This document explains the drs batch builder, which is located at
+[TBRC GitHub make-drs-batch](https://github.com/BuddhistDigitalResourceCenter/drs-deposit/blob/master/DRS-BATCH-PROCESSING/make-drs-batch.sh)
+## Harvard's DRS File Structure
+make-drs-batch works with the internal structure of a DRS project.
+Overview of the DRS system can be found at [Harvard DRS Documentation](http://library.harvard.edu/lts/systems/drs). Detailed documentation on Batch Builder can be found starting at [Batch Builder(https://wiki.harvard.edu/confluence/pages/viewpage.action?pageId=200934621)].
+Batch Builder detailed usage is on [Batch Builder User Guide](https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Batch+Builder+User+Guide).
+
+If you have never used batch builder, these video tutorials are very helpful: [Introduction to the New DRS](https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Introduction+to+the+new+DRS)
+
+ This documentation doesn't completely explain how drs-make-batch uses the command line options to create batches. To understand this, we need to explore the relationship between:
+ * The project's configuration, `project.conf`
+ * The underlying file system structure
+ * How they represent in the Batch builder Guide
+
+### Batch Builder structure
+#### Empty project
+If you open the Batch Builder GUI, and create a new project, you'll see a logical tree: ![](images/EmptyBB.png)
+
+This corresponds to an empty project file. (note that all the attributes in the GUI's **Project Panel** are defined in the `project.conf`  )
++ projectName - VidaLoco
++ directory name=OBJECT TEMPLATE
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Projectconfig genre="....LATER...">
+    <metadataCategory name="projectMetadata">
+        <property name="batchName" value="{owner}_{batchDir}_{yyyy}{mo}{dd}_{hh24}{mm}{ss}"/>
+        <property name="successMethod" value=""/>
+        <property name="projectName" value="VidaLoco"/>
+        <property name="projectDescription" value=""/>
+    </metadataCategory>
+    <directory name="OBJECT TEMPLATE">
+        <metadataCategory name="objectMetadata"/>
+        <metadataCategory name="nrsPDSMetadata">
+            <property name="objectResourceNamePattern" value="{n}"/>
+        </metadataCategory>
+    </directory>
+</Projectconfig>
+```
+The resulting file structure is shown here: ![](images/EmptyFile.png)
+####Adding a directory
+There are many ways to add batches and objects to a BatchBuilder project; we just focus on the way in which `make-drs-batch.sh` uses the folder structure. It creates a subdirectory `image` under `OBJECT TEMPLATE`
+This results in ![](images/AddImage.png)
+
+With the resulting project file (extraneity removed) All that changed in the `project.conf` is adding a child `directory` node under the `OBJECT TEMPLATE` directory.
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Projectconfig genre="pds document">
+    <snip.../>
+
+    <directory name="OBJECT TEMPLATE">
+        <snip..../>
+        <directory name="image"/>
+    </directory>
+</Projectconfig>
+```
+Note that the file structure is needed by the *GUI* batch builder, which is why you can't simply drop a project.conf file into a directory and have the GUI batch builder create the project. That subject is covered in 
