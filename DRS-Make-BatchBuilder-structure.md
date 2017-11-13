@@ -1,8 +1,4 @@
----
-layout: "post"
-title: "drs-make-batch BatchBuilder Structure"
-date: "2017-11-13 16:30"
----
+
 # `drs-make-batch.sh` Project usage
 This blog focuses only on `drs-make-batch.sh` usage of the the BatchBuilder command line interface to build projects. The authors initially created a project, customized it, and used the resulting `project.conf` as a template for creating DRS batches.
 
