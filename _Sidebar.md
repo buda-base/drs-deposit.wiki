@@ -1,8 +1,11 @@
 # Wiki Structure
 
 ## Batch Directory Structure
-+ [Batch Building directories in the GUI](GUI-Batch-Creation)
-+ [DRS Batch Builder Structure](DRS-Make-BatchBuilder-structure)
-+ [Creating the Batch](DRS-Make-Batch-Building)
++ [GUI Batch Creation](GUI-Batch-Creation-Overvoew)
+
+### DRS Make Batch steps
++ [Builder Structure](DRS-Make-BatchBuilder-structure)
++ [File Copies](Make-DRS-Batch-File-Copies)
++ [Creating the Batch](DRS-Make-Batch-Building-The-Batch)
 
 ## [How I Built Wiki pages](Doc-Environment)

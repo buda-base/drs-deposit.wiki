@@ -1,16 +1,44 @@
 # `make-drs-batch.sh` File copies
-After make-drs-batch prepares the DRS project,
-(see
-  [Make Batch Builder File Structure]( DRS-Make-BatchBuilder-structure.md  "make-drs-batch file structures") ), it flattens the directory structure of the files it will be adding to the project.
 
+## Decompose a Work into batches
+### Calculate volumes per batch
+After make-drs-batch prepares the DRS project, it creates one **batch project** for each work. Each project contains one or more batch objects. A batch is a single unit of work that contains a transmission of some material to HUL.
+
+The original structure of a Work is
+
+![Work Source file structure](images/2017/11/work-source-file-structure.png).
+
+Under "images" is a set of directories which represent the **volumes** of a work.
+Only a finite set of volumes can be contained in one batch, since HUL or DRS may have some limits on upload size and time. At this writing, the number of volumes per batch is set to 30, based on the average volume containing 500 - 600 pages, each of which averages  16kB, which makes for a batch size of around 250Mb.
+
+For example, Work W1KG14 contains 64 volumes. `make-drs-batch.sh` will create three batches, for volumes
+* 1 - 30,
+* 31 - 60,
+* 61 - 64.
+
+## Restructure input file names
+### Architecture
+The original BDRC structure of a work directory is
+![BDRC Work structure](images/2017/11/bdrc-work-structure.png)
+
+
+`make-drs-batch.sh` transforms that structure into:
+
+![DRS PDS structure](images/2017/11/drs-pds-structure.png)
+
+This structure follows the naming convention of:
+* Each Work is in a sequentially ordered folder `batchWxxxx-1, batchWxxxx-2...Wxxx-n`  element, which represents a batch  contains the portion of the work which BDRC will transmit in one batch. Each of these  contains a folder named _Work-Volume_.
+* Each folder contains files which have been renamed to show the full path: Work, Volume, File name, and a sequence number that the PDS format understands to deliver pages through a UI.
+
+### Parameters
   Parameter|Position|meaning|Example
   ----|----|----
 archiveDir   |$4   |is the path to the image archive from which this batch retrieves imagegroups|Contains folders, designated by Work \# (Wxxxx). Each directory may contain volume Ids.
 worksList   |$2   |is a text file each line of which is a pair of TBRC RID,Hollis ID | Sample line: W12827,009463829. The first number is a the name of a subfolder under `$archiveDir` which contains the material to upload.
 targetProject  |$3   |non-existing directory which will contain the DRS project.   |  
 
-`make-drs-batch.sh` iterates over the lines of `$worksList` and copies each subdirectory of `$archiveDir` into `$targetProject\template\images`. Along the way, it renames the files into a sequence scheme that Batch Builder can use to build a PDS (Paged Display Service paged objects) archive. (See HUL LTS [Creating PDS Object Batches](https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Creating+PDS+Object+Batches))
 
+### Processing
 In the above article, the **File Name Rule** topic defines the naming convention.
 After the variables are set up, this block of code defines the rename and performs the copy action:
 ```
