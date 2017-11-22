@@ -1,7 +1,7 @@
 # Wiki Structure
 
 ## Batch Directory Structure
-+ [GUI Batch Creation](GUI-Batch-Creation-Overvoew)
++ [GUI Batch Creation](GUI-Batch-Creation-Overview)
 
 ### DRS Make Batch steps
 + [Builder Structure](DRS-Make-BatchBuilder-structure)
