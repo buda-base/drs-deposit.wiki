@@ -12,8 +12,8 @@ The `buildtemplate` action in `batchbuildercli.sh`:
   ![Batch object.xml](images/2017/11/batch-object-xml.png)
 
 ## build
-This action creates the metatdata for each batch. When it's complete, ** fill this in when we've built a batch **
+This action creates the metadata for each batch. When it's complete, ** fill this in when we've built a batch **
 
 
-  [1e619f3d]: DRS-Make-BatchBuilder-structure "Structure"
+  [1e619f3d]: Make-DRS-BatchBuilder-structure "Structure"
   [2e3821c0]: Make-DRS-Batch-File-Copies "DRS File Copies"
