@@ -12,7 +12,15 @@ The `buildtemplate` action in `batchbuildercli.sh`:
   ![Batch object.xml](images/2017/11/batch-object-xml.png)
 
 ## build
-This action creates the metadata for each batch. When it's complete, ** fill this in when we've built a batch **
+This action creates the metadata for each batch. When it's complete, you have a BatchBuilder project folder structure which you can upload to DRS:
+![BatchBuilder folder](images/2017/12/batchbuilder-folder.png)
+
+Under `_aux` you have all the object descriptors (under a folder for each batch):
+![Built Object descriptor](images/2017/12/built-object-descriptor.png)
+Under the project folder, you have each batch, with the renamed image files:
+![Batch directory](images/2017/12/batch-directory.png)
+
+The console log is in the main directory (in this example, `td32017-11-30.01.09/bb-console.txt`)
 
 
   [1e619f3d]: Make-DRS-BatchBuilder-structure "Structure"

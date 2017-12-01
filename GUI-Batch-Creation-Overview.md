@@ -76,4 +76,4 @@ the base `project.conf` contains a couple of XML nodes which contain the literal
 
 
 
-  [e2f9b31b]: DRS-Make-BatchBuilder-structure "DRS Make Batch Builder Structure"
+  [e2f9b31b]: Make-DRS-BatchBuilder-structure "DRS Make Batch Builder Structure"
