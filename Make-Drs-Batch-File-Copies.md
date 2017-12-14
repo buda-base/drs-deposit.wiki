@@ -1,14 +1,14 @@
 # `make-drs-batch.sh` File copies
 
-## Decompose a Work into batches
+## Decompose a Work into Volumes
 ### Calculate volumes per batch
-After make-drs-batch prepares the DRS project, it creates one **batch project** for each work. Each project contains one or more batch objects. A batch is a single unit of work that contains a transmission of some material to HUL.
-
-The original structure of a Work is
+`make-drs-batch.sh` takes as input a list of works.
+After it prepares the DRS project, it creates one **batch builder project**. This project contains one or more batch objects for each work:  1 batch object for every 30 volumes in the batch. A batch is a single unit of transmission to HUL.
+BDRC structures a Work as a collection of Volumes (which contains the Work name as a prefix, and the volume name as a suffix.)
 
 ![Work Source file structure](images/2017/11/work-source-file-structure.png).
 
-Under "images" is a set of directories which represent the **volumes** of a work.
+Under each volume's "images" folder is a set of directories which represent the **volumes** of a work.
 Only a finite set of volumes can be contained in one batch, since HUL or DRS may have some limits on upload size and time. At this writing, the number of volumes per batch is set to 30, based on the average volume containing 500 - 600 pages, each of which averages  16kB, which makes for a batch size of around 250Mb.
 
 For example, Work W1KG14 contains 64 volumes. `make-drs-batch.sh` will create three batches, for volumes

@@ -7,7 +7,7 @@ Before the image files are copied into the project, `make-drs-batch.sh` has:
 
 ## `buildtemplate`
 The `buildtemplate` action in `batchbuildercli.sh`:
-* moves the images under the template folder into that folder
+* Creates a new batch in the project, which moves the files from the template folder into the batch, creating a PDS object for each file.
 * Creates an entry (`object.xml`) for the batch object in the project's `_aux` folder:
   ![Batch object.xml](images/2017/11/batch-object-xml.png)
 
