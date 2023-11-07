@@ -32,11 +32,11 @@ This structure follows the naming convention of:
 
 ### Parameters
 
-  |Parameter|Position|meaning|Example|
-  |---|---|---|--|
+|Parameter|Position|meaning|Example|
+|---|---|---|--|
 |archiveDir   |$4   |is the path to the image archive from which this batch retrieves imagegroups|Contains folders, designated by Work \# (Wxxxx). Each directory may contain volume Ids.|
 |worksList   |$2   |is a text file each line of which is a pair of TBRC RID,Hollis ID | Sample line: W12827,009463829. The first number is a the name of a subfolder under `$archiveDir` which contains the material to upload.|
-|targetProject  |$3   |non-existing directory which will contain the DRS project.   |  
+|targetProject  |$3   |non-existing directory which will contain the DRS project.   |   |
 
 
 ### Processing
