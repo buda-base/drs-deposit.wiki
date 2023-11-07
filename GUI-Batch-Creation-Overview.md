@@ -40,6 +40,7 @@ This corresponds to an empty project file. (note that all the attributes in the 
 </Projectconfig>
 ```
 The resulting file structure is shown here: ![](images/EmptyFile.png)
+
 ####Adding a directory
 There are many ways to add batches and objects to a BatchBuilder project; we just focus on the way in which `make-drs-batch.sh` uses the folder structure. It creates a subdirectory `image` under `OBJECT TEMPLATE`
 This results in ![](images/AddImage.png)
